@@ -1,0 +1,17 @@
+[package]
+name = "Releasinator"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+crossterm = "0.29.0"
+octocrab = "0.54.2"
+ratatui = "0.30.2"
+serde = "1.0"
+serde_json = "1.0"
+zip = "8.6.0"
+walkdir = "2.5.0"
+color-eyre = "0.6.5"
+directories = "6.0.0"
+tachyonfx = "0.25.2"
+ureq = { version = "3.4.2", features = ["json"] }
