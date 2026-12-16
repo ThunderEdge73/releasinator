@@ -6,6 +6,11 @@ pub fn Home() -> Element {
         h1 {
             class: "",
             "Releasinator"
+        },
+        input {
+            type: "file",
+            multiple: true,
+            "Folder"
         }
     }
 }
