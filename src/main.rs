@@ -1,16 +1,19 @@
-use color_eyre::Result;
+mod screens;
+mod backend;
 
-use crate::util::app::App;
+use dioxus::prelude::*;
+use screens::*;
 
-mod util;
-mod validation;
-mod ui;
+static CSS: Asset = asset!("/assets/tailwind.css");
 
-fn main() -> Result<()> {
-    color_eyre::install()?;
-    let mut app = App::new();
-    let mut terminal = ratatui::init();
-    let result = app.run(&mut terminal);
-    ratatui::restore();
-    result
+fn main() {
+    dioxus::launch(app);
+}
+
+#[component]
+fn app() -> Element {
+    rsx! {
+        document::Stylesheet { href: CSS },
+        Router::<Route>{},
+    }
 }
