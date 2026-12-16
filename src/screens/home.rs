@@ -3,6 +3,9 @@ use dioxus::prelude::*;
 #[component]
 pub fn Home() -> Element {
     rsx! {
-        "Hello World"
+        h1 {
+            class: "",
+            "Releasinator"
+        }
     }
 }
