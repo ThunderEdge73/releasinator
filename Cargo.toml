@@ -16,6 +16,7 @@ zip = "9.9.0"
 ignore = "0.4.35"
 http = "1.6.0"
 secrecy = "0.10.3"
+reqwest = "0.13.5"
 
 [features]
 default = ["desktop"]
