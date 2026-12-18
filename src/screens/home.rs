@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use dioxus_i18n::t;
 
 #[component]
 pub fn Home() -> Element {
@@ -6,7 +7,7 @@ pub fn Home() -> Element {
         body {
             h1 {
                 class: "",
-                "Releasinator"
+                { t!("name") }
             }
         }
     }
