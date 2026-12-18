@@ -1,7 +1,13 @@
 use std::result::Result::*;
 
+use serde::{Deserialize, Serialize};
+use serde_json::{Result as JsonResult, from_str};
+
 /// The metadata for a Balatro mod as required by Steamodded.
-#[derive(Debug, PartialEq, Eq)]
+/// This struct includes only the fields required in order
+/// for Steamodded to identify a particular JSON file as
+/// a Steamodded JSON metadata file.
+#[derive(Debug, PartialEq, Eq, Deserialize, Serialize)]
 pub struct SteamoddedMetadata {
     id: String,
     name: String,
@@ -13,7 +19,7 @@ pub struct SteamoddedMetadata {
 }
 
 /// The metadata for a Balatro mod as required by Thunderstore.
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq, Deserialize, Serialize)]
 pub struct ThunderstoreMetadata {
     name: String,
     description: String,
@@ -73,6 +79,34 @@ impl ModVersion {
             patch: patch,
         })
     }
+    /// Sets this version to a new version given by a user.
+    /// Returns false if the given version string is invalid.
+    fn set_version(&mut self, version_number: &String) -> bool {
+        let new_version = ModVersion::new(version_number);
+        match new_version {
+            Err(_) => false,
+            Ok(ver) => {
+                self.major = ver.major;
+                self.minor = ver.minor;
+                self.patch = ver.patch;
+                true
+            }
+        }
+    }
+    fn increment_major_ver(&mut self) {
+        self.major += 1;
+    }
+    fn increment_minor_ver(&mut self) {
+        self.minor += 1;
+    }
+    fn increment_patch_ver(&mut self) {
+        self.patch += 1;
+    }
+    /// Returns a string representation of this version.
+    fn to_string(&self) -> String {
+        let ModVersion { major: maj, minor: min, patch: pat } = self;
+        format!("{maj}.{min}.{pat}")
+    }
 }
 
 #[test]
@@ -84,4 +118,22 @@ fn test_mod_version_init() {
     assert_eq!(ModVersion::new(&"0.-1.2".into()), Err(ModVersionError::NegativeVersion));
     assert_eq!(ModVersion::new(&"0.1.-2".into()), Err(ModVersionError::NegativeVersion));
     assert!(ModVersion::new(&"0.1.2".into()).is_ok());
+}
+
+#[test]
+fn test_smods_deserialization() -> JsonResult<()> {
+    let metadata: SteamoddedMetadata = from_str(include_str!("../../test_data/smods.json"))?;
+    assert_eq!(metadata.id, "example_mod");
+    assert_eq!(metadata.author.len(), 1);
+    assert_eq!(metadata.prefix, "em");
+    Ok(())
+}
+
+#[test]
+fn test_thunderstore_deserialization() -> JsonResult<()> {
+    let metadata: ThunderstoreMetadata = from_str(include_str!("../../test_data/manifest.json"))?;
+    assert_eq!(metadata.name, "Example Mod");
+    assert_eq!(metadata.dependencies.len(), 1);
+    assert_eq!(metadata.version_number, "0.0.1");
+    Ok(())
 }

@@ -1,0 +1,9 @@
+{
+    "name": "Example Mod",
+    "version_number": "0.0.1",
+    "website_url": "https://github.com/ThunderEdge73/releasinator",
+    "description": "A mod with some content",
+    "dependencies": [
+        "Steamodded-Steamodded-26.1002.0"
+    ]
+}
