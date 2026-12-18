@@ -17,6 +17,7 @@ ignore = "0.4.35"
 http = "1.6.0"
 secrecy = "0.10.3"
 reqwest = "0.13.5"
+directories = "6.0.0"
 
 [features]
 default = ["desktop"]
