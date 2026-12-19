@@ -1,1 +1,11 @@
+@font-face {
+  font-family: m6x11;
+  src:
+    local("m6x11plus"),
+    url("./fonts/m6x11plus.ttf") format("ttf");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @import "tailwindcss";
