@@ -1,35 +1,36 @@
 use std::result::Result::*;
 
 use serde::{Deserialize, Serialize};
-use serde_json::{Result as JsonResult, from_str};
+use serde_json::from_str;
 
 /// The metadata for a Balatro mod as required by Steamodded.
 /// This struct includes only the fields required in order
 /// for Steamodded to identify a particular JSON file as
 /// a Steamodded JSON metadata file.
-#[derive(Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[derive(Debug, PartialEq, Eq, Deserialize, Serialize, Clone)]
 pub struct SteamoddedMetadata {
     id: String,
-    name: String,
-    author: Vec<String>,
+    pub name: String,
+    pub author: Vec<String>,
     description: String,
     prefix: String,
     main_file: String,
     priority: i32,
+    pub version: String,
 }
 
 /// The metadata for a Balatro mod as required by Thunderstore.
-#[derive(Debug, PartialEq, Eq, Deserialize, Serialize)]
+#[derive(Debug, PartialEq, Eq, Deserialize, Serialize, Clone)]
 pub struct ThunderstoreMetadata {
     name: String,
     description: String,
-    version_number: String,
+    pub version_number: String,
     dependencies: Vec<String>,
     website_url: String,
 }
 
 /// A Balatro mod's version.
-#[derive(Debug, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, PartialEq, Eq, PartialOrd, Ord, Clone, Copy)]
 pub struct ModVersion {
     major: i32,
     minor: i32,
@@ -50,7 +51,7 @@ impl ModVersion {
     /// was read from a mod's metadata files. If the version does not conform
     /// to Thunderstore's standards (X.Y.Z where X, Y and Z are all integers
     /// greater than or equal to 0), then the initialization fails.
-    fn new(version_number: &String) -> Result<ModVersion, ModVersionError> {
+    pub fn new(version_number: &String) -> Result<ModVersion, ModVersionError> {
         let mut major = 0;
         let mut minor = 0;
         let mut patch = 0;
@@ -81,7 +82,7 @@ impl ModVersion {
     }
     /// Sets this version to a new version given by a user.
     /// Returns false if the given version string is invalid.
-    fn set_version(&mut self, version_number: &String) -> bool {
+    pub fn set_version(&mut self, version_number: &String) -> bool {
         let new_version = ModVersion::new(version_number);
         match new_version {
             Err(_) => false,
@@ -93,17 +94,17 @@ impl ModVersion {
             }
         }
     }
-    fn increment_major_ver(&mut self) {
+    pub fn increment_major_ver(&mut self) {
         self.major += 1;
     }
-    fn increment_minor_ver(&mut self) {
+    pub fn increment_minor_ver(&mut self) {
         self.minor += 1;
     }
-    fn increment_patch_ver(&mut self) {
+    pub fn increment_patch_ver(&mut self) {
         self.patch += 1;
     }
     /// Returns a string representation of this version.
-    fn to_string(&self) -> String {
+    pub fn to_string(&self) -> String {
         let ModVersion { major: maj, minor: min, patch: pat } = self;
         format!("{maj}.{min}.{pat}")
     }
@@ -121,19 +122,17 @@ fn test_mod_version_init() {
 }
 
 #[test]
-fn test_smods_deserialization() -> JsonResult<()> {
-    let metadata: SteamoddedMetadata = from_str(include_str!("../../test_data/smods.json"))?;
+fn test_smods_deserialization() {
+    let metadata: SteamoddedMetadata = from_str(include_str!("../../test_data/smods.json")).unwrap();
     assert_eq!(metadata.id, "example_mod");
     assert_eq!(metadata.author.len(), 1);
     assert_eq!(metadata.prefix, "em");
-    Ok(())
 }
 
 #[test]
-fn test_thunderstore_deserialization() -> JsonResult<()> {
-    let metadata: ThunderstoreMetadata = from_str(include_str!("../../test_data/manifest.json"))?;
+fn test_thunderstore_deserialization() {
+    let metadata: ThunderstoreMetadata = from_str(include_str!("../../test_data/manifest.json")).unwrap();
     assert_eq!(metadata.name, "Example Mod");
     assert_eq!(metadata.dependencies.len(), 1);
     assert_eq!(metadata.version_number, "0.0.1");
-    Ok(())
 }

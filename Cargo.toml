@@ -16,8 +16,9 @@ zip = "9.9.0"
 ignore = "0.4.35"
 http = "1.6.0"
 secrecy = "0.10.3"
-reqwest = { version = "0.13.5", features = [ "json" ] }
+reqwest = { version = "0.13.5", features = ["json", "stream"] }
 directories = "6.0.0"
+md5 = "0.8.1"
 
 [features]
 default = ["desktop"]
