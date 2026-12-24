@@ -26,6 +26,7 @@
     --font-m6x11: m6x11, var(--font-sans);
     --color-b-blue: #009dff;
     --color-b-green: #4bc292;
+    --color-b-darkgreen: color-mix(in oklab, #4bc292, #00000066);
     --color-b-filter: #ff9a00;
     --color-b-darkfilter: color-mix(in oklab, #ff9a00, #00000066);
     --color-b-lightgrey: #bfc7d5;
@@ -326,6 +327,13 @@
     &:hover {
       @media (hover: hover) {
         background-color: var(--color-b-darkfilter);
+      }
+    }
+  }
+  .hover\:bg-b-darkgreen {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-b-darkgreen);
       }
     }
   }
