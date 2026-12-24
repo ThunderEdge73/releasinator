@@ -34,7 +34,11 @@ fn app() -> Element {
     use_context_provider(|| AppState { error_log: log, config: cfg } );
     rsx! {
         document::Stylesheet { href: CSS },
-        Router::<Route>{},
+        body {
+            class: "font-m6x11 text-2xl text-center text-white h-screen align-middle bg-gray-500",
+            Router::<Route>{},
+        }
+        
     }
 }
 

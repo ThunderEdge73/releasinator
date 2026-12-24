@@ -21,5 +21,7 @@ gh_instructions =
     account later on.
 gh_code_pending = Generating code...
 
+back = Back
+
 no_user = No user is currently active.
 no_mods = The current user does not have any mods.
