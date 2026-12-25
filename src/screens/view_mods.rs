@@ -2,7 +2,7 @@
 use dioxus::prelude::*;
 use dioxus_i18n::t;
 
-use crate::{AppState, backend::config::{AppConfig, Mod}, screens::{Route, util::{Back, button_style}}};
+use crate::{AppState, backend::config::Mod, screens::{Route, util::Back}};
 
 #[component]
 pub fn ViewMods() -> Element {
@@ -35,7 +35,7 @@ pub fn ViewMods() -> Element {
         help_msg = "no_mods";
     };
     rsx! {
-        div {
+        body {
             if !help_msg.is_empty() {
                 div {
                     { t!(help_msg) },
@@ -44,14 +44,11 @@ pub fn ViewMods() -> Element {
             { mods.iter().map(|m| rsx! { ModInfoBlock { curr_mod: m.clone() }}) },
             if curr_user.is_some() {
                 div {
-                    div {
-                        button {
-                            class: button_style("green", 200),
-                            onclick: move |_| {
-                                nav.push(Route::RegisterMod);
-                            },
-                            "Register a Mod",
+                    button {
+                        onclick: move |_| {
+                            nav.push(Route::RegisterMod);
                         },
+                        "Register a Mod",
                     },
                 }
             }

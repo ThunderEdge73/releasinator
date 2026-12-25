@@ -33,15 +33,6 @@ pub fn Popup<T: 'static + PopupState>(children: Element, active_state: Signal<T>
     .transpose()?;
     rsx! {
         dialog {
-            class: "
-            [&::backdrop]:!m-0 [&::backdrop]:!p-0
-            [&::backdrop]:!border-0 opacity-100
-            [@starting-style]:opacity-0 backdrop-opacity-0
-            [@starting-style]:backdrop-opacity-0
-            bg-b-grey/70
-            w-screen h-screen overflow-hide
-            max-w-screen max-h-screen
-            ",
             id: "{id}",
             { children }
         }
@@ -54,7 +45,6 @@ pub fn Back() -> Element {
     rsx! {
         div {
             button {
-                class: button_style("filter", 200),
                 onclick: move |_| {
                     nav.go_back();
                 },
@@ -62,10 +52,4 @@ pub fn Back() -> Element {
             }
         }
     }
-}
-
-pub fn button_style(color: &'static str, minw: usize) -> String {
-    format!("bg-b-{color} hover:bg-b-dark{color} rounded-lg p-1
-        min-w-[{minw}px] disabled:bg-b-darkgrey text-shadow-lg/70
-        text-shadow-black")
 }

@@ -10,9 +10,9 @@ use dioxus_i18n::prelude::*;
 use unic_langid::langid;
 use screens::*;
 
-use crate::backend::config::{AppConfig, User, get_app_config, init_app_config_dir};
+use crate::backend::config::{AppConfig, get_app_config};
 
-static CSS: Asset = asset!("/assets/tailwind.css");
+static CSS: Asset = asset!("/assets/main.css");
 
 fn main() {
     dioxus::launch(app);
@@ -34,11 +34,7 @@ fn app() -> Element {
     use_context_provider(|| AppState { error_log: log, config: cfg } );
     rsx! {
         document::Stylesheet { href: CSS },
-        body {
-            class: "font-m6x11 text-2xl text-center text-white h-screen align-middle bg-gray-500",
-            Router::<Route>{},
-        }
-        
+        Router::<Route>{},
     }
 }
 

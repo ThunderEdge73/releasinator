@@ -3,6 +3,7 @@ name = Releasinator
 ts_ver = Thunderstore Version: { $ver }
 smods_ver = Steamodded Version: { $ver }
 
+ts_auth = Authenicate Thunderstore
 ts_instructions =
     Enter a team name and API token for Thunderstore.
     If you are a part of multiple teams on Thunderstore and would
